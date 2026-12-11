@@ -1,5 +1,6 @@
 <?php
-    session_start();
+    require_once __DIR__ . '/includes/bezpieczenstwo.php';
+    uruchomSesje();
     require_once __DIR__ . '/includes/produkty.php';
     $komunikat_post = "";
     $komunikat_get = "";
