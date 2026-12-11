@@ -217,7 +217,7 @@
                 $stmtUpd = $pdoAuth->prepare(
                     'UPDATE admin_accounts
                      SET reset_token_hash = :tokenHash,
-                         reset_expire_at = DATE_ADD(UTC_TIMESTAMP(), INTERVAL 15 MINUTE)
+                         reset_expires_at = DATE_ADD(UTC_TIMESTAMP(), INTERVAL 15 MINUTE)
                      WHERE id = :id'
                 );
                 $stmtUpd->execute([
