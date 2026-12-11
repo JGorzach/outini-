@@ -1,0 +1,19 @@
+# Lokalne konfiguracje (hasla do bazy, SMTP) - w repo tylko *.example.php
+cfg.php
+cfg_auth.php
+cfg_mail.php
+admin/cfg_admin.php
+# Zaleznosci Composera (odtwarzane przez composer install)
+vendor/
+# Kopie bazy z danymi
+*.sql.gz
+*.dump
+backup/
+sql/dump_*.sql
+sql/*_backup.sql
+# Logi
+*.log
+logs/
+# Poczta testowa (Mailpit)
+mailpit.db
+*.eml
