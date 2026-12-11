@@ -121,7 +121,7 @@
         }
         $cfg = pobierzKonfiguracjeMail();
         $stalyTematNaglowka = 'Nowa wiadomość z formularza kontaktowego';
-        $trescWiadomosci = "Nadawca: {$email}\nTemat klienta: {$stan}\nTreść wiadomości:\n{$tresc}\n";
+        $trescWiadomosci = "Nadawca: {$email}\nTemat klienta: {$temat}\nTreść wiadomości:\n{$tresc}\n";
         $wyslano = wyslijMailSmtp($cfg['to_kontakt'], $stalyTematNaglowka, $trescWiadomosci, $email);
         if(!$wyslano){
             http_response_code(503);
@@ -160,9 +160,9 @@
             <?php endif; ?>
             <form method="post" action="index.php?idp=kontakt" class="formularzKontakt">
                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($token, ENT_QUOTES, 'UTF-8') ?>">
-                <div class="'poleFormularza">
+                <div class="poleFormularza">
                     <label for="kontakt_email">Twoj adres e-mail: </label>
-                    <input type="email" id="kontatk_email" name="email" required value="<?= htmlspecialchars((string)$wartosci['email'], ENT_QUOTES, 'UTF-8') ?>">
+                    <input type="email" id="kontakt_email" name="email" required value="<?= htmlspecialchars((string)$wartosci['email'], ENT_QUOTES, 'UTF-8') ?>">
                 </div>
                 <div class="poleFormularza">
                     <label for="kontakt_temat">Temat (3-120 znaków)</label>
